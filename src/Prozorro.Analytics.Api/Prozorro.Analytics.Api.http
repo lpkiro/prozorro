@@ -1,0 +1,31 @@
+@Prozorro.Analytics.Api_HostAddress = http://localhost:5240
+
+GET {{Prozorro.Analytics.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{Prozorro.Analytics.Api_HostAddress}}/api/analytics/savings
+Accept: application/json
+
+###
+
+GET {{Prozorro.Analytics.Api_HostAddress}}/api/analytics/top-procurers?limit=5
+Accept: application/json
+
+###
+
+GET {{Prozorro.Analytics.Api_HostAddress}}/api/analytics/top-suppliers?limit=5
+Accept: application/json
+
+###
+
+POST {{Prozorro.Analytics.Api_HostAddress}}/api/import/jobs?maxPages=1&maxDetails=50
+Accept: application/json
+
+###
+
+GET {{Prozorro.Analytics.Api_HostAddress}}/api/import/runs/latest
+Accept: application/json
+
+###

@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/Prozorro.Analytics.Api/Dockerfile
+    container_name: prozorro-analytics-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      PROZORRO_POSTGRES: Host=postgres;Port=5432;Database=prozorro_analytics;Username=prozorro;Password=prozorro
+      ImportScheduler__Enabled: "false"
+      ImportScheduler__IntervalMinutes: "60"
+      Prozorro__MaxConcurrency: "4"
+      Prozorro__MinDelayMs: "100"
+    ports:
+      - "5240:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: prozorro-analytics-postgres
+    environment:
+      POSTGRES_DB: prozorro_analytics
+      POSTGRES_USER: prozorro
+      POSTGRES_PASSWORD: prozorro
+    ports:
+      - "55432:5432"
+    volumes:
+      - prozorro-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prozorro -d prozorro_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  prozorro-postgres-data:

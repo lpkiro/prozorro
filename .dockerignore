@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.git/
+.agents/
+.vs/
+.idea/
+docs/
+tests/
+api*.log

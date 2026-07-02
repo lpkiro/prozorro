@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prozorro Analytics</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Prozorro Analytics</h1>
+      <p id="lastUpdated">Дані не завантажено</p>
+    </div>
+    <div class="actions">
+      <button id="refreshButton" class="icon-button" title="Оновити аналітику" aria-label="Оновити аналітику">
+        <span aria-hidden="true">↻</span>
+      </button>
+      <button id="importButton" class="primary-button" title="Запустити імпорт">
+        <span aria-hidden="true">⤓</span>
+        <span>Імпорт</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="summary-band">
+      <div>
+        <span class="label">Загальна економія</span>
+        <strong id="savingsValue">0,00 ₴</strong>
+      </div>
+      <div class="run-status">
+        <span class="label">Останній імпорт</span>
+        <strong id="runStatus">Немає запусків</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Toп закупівельників</h2>
+          <span id="procurersCount" class="pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Назва</th>
+                <th class="amount">Сума контрактів</th>
+              </tr>
+            </thead>
+            <tbody id="procurersBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <h2>Toп постачальників</h2>
+          <span id="suppliersCount" class="pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Назва</th>
+                <th class="amount">Сума контрактів</th>
+              </tr>
+            </thead>
+            <tbody id="suppliersBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

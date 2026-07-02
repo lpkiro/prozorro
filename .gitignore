@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+api*.log
+docker-compose.override.yml
+*.db
+*.db-shm
+*.db-wal
